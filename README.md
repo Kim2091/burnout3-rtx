@@ -87,7 +87,7 @@ Both run on Linux. [renderer/docs/remix-backend.md](renderer/docs/remix-backend.
 Textures: Patina recipes. Adverts and posters: our own drawings of invented products. Lettering: typefaces of the Google Fonts collection (SIL Open Font License, Apache License). Trees: [TreeSong](https://kim2091.github.io/TreeSong/) and our own scripts.
 
 ## Use of AI
-This project was made with a lot of help from AI tools. An AI coding assistant wrote most of the renderer and setup program changes, and most of the scripts and recipes that the textures, models and maps are built from. A person directed the work, chose the look and approved the results.
+This project is AI assisted. AI tools helped to write the renderer, the setup program, and the scripts and recipes that the textures, models and maps are built from, with a significant amount of guidance and oversight by the author of the repository.
 
 The textures come from procedural recipes and drawings made by code, not from an AI image generator, and they are not AI upscales of the game's textures.
 
