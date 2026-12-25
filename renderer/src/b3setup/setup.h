@@ -1,4 +1,4 @@
-// setup.h -- Burnout 3 RTX's setup program (src/b3setup): puts the path traced game together on the player's own PC and starts it.
+// setup.h -- B3 RTX's setup program (src/b3setup): puts the path traced game together on the player's own PC and starts it.
 // No game code or game data comes with it: the port's program is downloaded from the port's own release page, the few
 // pictures our effects need are made from the player's own disc image, and the rest (our renderer, Remix Plus, the remade
 // assets) is our own release. This part has no window (main.cpp has it): the file list, the downloads, the unpacking.

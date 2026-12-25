@@ -1,11 +1,11 @@
-# Burnout 3 RTX
+# B3 RTX
 
 Full path tracing and remade assets for *Burnout 3: Takedown* on PC, built for [burnout3-native](https://github.com/u0rhs/burnout3-native) and rendered with Remix Plus.
 
-[Download Latest Release](https://github.com/Kim2091/burnout3-rtx/releases/latest) · [What's Included](#whats-included) · [Installation](#installation) · [Performance](#performance) · [Legal Notice](#legal-notice)
+[Download Latest Release](https://github.com/B3RTX/b3rtx/releases/latest) · [What's Included](#whats-included) · [Installation](#installation) · [Performance](#performance) · [Legal Notice](#legal-notice)
 
 > [!IMPORTANT]
-> **You need your own copy of the game** (PlayStation 2, NTSC-U, `SLUS-21050`) as a disc image (`.iso`, `.bin`, or `.chd`). No disc image, game executable, or original game asset is included here.
+> **You need your own copy of the game** (PlayStation 2, NTSC-U, `SLUS-21050`) as a disc image (`.iso`, `.bin`, or `.chd`). No disc image, game executable, or original game texture, sound, music, or video is included here.
 >
 > **Unofficial, free fan project.** Not made, approved, sponsored, or supported by Electronic Arts, Criterion Games, Sony, or NVIDIA, and not affiliated with any of them. Please read the [Legal Notice](#legal-notice) before using.
 
@@ -55,9 +55,9 @@ Every package below is downloaded automatically by the installer:
 - **Game copy:** A disc image (`.iso`, `.bin`, or `.chd`) made from your own PS2 NTSC-U (`SLUS-21050`) disc
 
 ### Steps
-1. Download **`Burnout3-RTX-windows.exe`** or **`Burnout3-RTX-linux`** from the [Latest Release](https://github.com/Kim2091/burnout3-rtx/releases/latest) and run it.
+1. Download **`B3-RTX-windows.exe`** or **`B3-RTX-linux`** from the [Latest Release](https://github.com/B3RTX/b3rtx/releases/latest) and run it.
    - **Windows:** SmartScreen may warn about an unknown publisher. Choose **More info**, then **Run anyway**.
-   - **Linux:** Allow the file to run first: `chmod +x Burnout3-RTX-linux`
+   - **Linux:** Allow the file to run first: `chmod +x B3-RTX-linux`
 2. Choose your disc image and an install folder, then click **Install**.
    - The installer downloads about 15 GB. If your connection drops, start it again to resume where it left off.
 3. Click **Play**. The very first launch takes a few minutes to compile shaders and prepare graphics.
@@ -146,7 +146,7 @@ Both build scripts run on Linux. See [renderer/docs/remix-backend.md](renderer/d
 
 *This notice is not legal advice.*
 
-- **Unofficial project:** Burnout 3 RTX is a free, non-commercial fan project. It is not affiliated with, endorsed by, sponsored by, or supported by Electronic Arts Inc., Criterion Games, Sony Interactive Entertainment, NVIDIA Corporation, or any other company named here. Please do not contact them for support.
+- **Unofficial project:** B3 RTX is a free, non-commercial fan project. It is not affiliated with, endorsed by, sponsored by, or supported by Electronic Arts Inc., Criterion Games, Sony Interactive Entertainment, NVIDIA Corporation, or any other company named here. Please do not contact them for support.
 - **Trademarks & game rights:** "Burnout", "Burnout 3: Takedown", and all related names, logos, characters, and designs belong to their respective owners. "PlayStation" is a trademark of Sony Interactive Entertainment. "NVIDIA", "RTX", and "DLSS" are trademarks of NVIDIA Corporation. They are used here only to describe what this project works with; we claim no rights in the game or any of these names.
 - **Own copy required:** This project contains no disc image, no game executable or game code, and no texture, sound, music, or video copied from the game. The remade models follow the shapes of the game: vehicles were remodeled starting from its models, roads follow its roads, and some walls around shop windows are its walls with openings cut into them. The project does nothing without a copy of the game that you own. Whether you may make and use an image of your own disc depends on local law and is up to you to verify. Please do not ask for or share game files here; such posts will be removed. We do not support illegal copies.
 - **Third-party software:** The installer downloads [burnout3-native](https://github.com/u0rhs/burnout3-native) from its authors' release page. That is a separate project with its own terms; we do not host it and are not responsible for it. The packages here also contain third-party libraries under their own licenses, with license texts in the `LICENSES` folder of each installation and in `numos`. This software uses NVIDIA RTX technology.

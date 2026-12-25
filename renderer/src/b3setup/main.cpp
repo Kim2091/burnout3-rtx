@@ -1,9 +1,9 @@
-// main.cpp -- Burnout 3 RTX setup: the window (setup.h does the work). One page: the disc image, the folder, what to
+// main.cpp -- B3 RTX setup: the window (setup.h does the work). One page: the disc image, the folder, what to
 // download, one button that installs and later plays.
-//   burnout3-rtx                                     the window
-//   burnout3-rtx --install --disc F --folder D [--list L] [--no-rooms] [--no-cars]    no window (tests, scripts)
-//   burnout3-rtx --clicks "x,y x,y .." --shot out.bmp   the real window, clicked at these places of the page, then drawn into a file (tests)
-//   burnout3-rtx --picture out.bmp [--state start|busy|ready|error]                   draws the page into a file (tests)
+//   b3rtx                                     the window
+//   b3rtx --install --disc F --folder D [--list L] [--no-rooms] [--no-cars]    no window (tests, scripts)
+//   b3rtx --clicks "x,y x,y .." --shot out.bmp   the real window, clicked at these places of the page, then drawn into a file (tests)
+//   b3rtx --picture out.bmp [--state start|busy|ready|error]                   draws the page into a file (tests)
 #include "setup.h"
 
 #include "b3launcher/draw.h"
@@ -21,7 +21,7 @@
 #include <thread>
 
 #ifndef B3SETUP_LIST
-#define B3SETUP_LIST "https://github.com/Kim2091/burnout3-rtx/releases/latest/download/files.txt"
+#define B3SETUP_LIST "https://github.com/B3RTX/b3rtx/releases/latest/download/files.txt"
 #endif
 
 // the typeface (Kanit, SIL Open Font License, font/OFL.txt), so that the page looks the same on every system
@@ -77,7 +77,7 @@ fs::path settings_file() {
     static fs::path p;
     if (p.empty())
         if (const auto t = b3io::getenv("B3SETUP_SETTINGS")) p = b3io::u8path(*t) / "settings.txt";   // tests: another folder for them
-        else if (char* s = SDL_GetPrefPath("", "burnout3-rtx")) { p = b3io::u8path(s) / "settings.txt"; SDL_free(s); }
+        else if (char* s = SDL_GetPrefPath("", "b3rtx")) { p = b3io::u8path(s) / "settings.txt"; SDL_free(s); }
     return p;
 }
 void load_text(App& a) {   // font.cpp reads its faces from files: ours are put beside the settings
@@ -120,9 +120,9 @@ void load(App& a) {
     if (a.folder.empty()) {
 #ifdef _WIN32
         // beside the program's drive, not in the user's documents (many of those are synced to the cloud: 30 GB)
-        a.folder = b3io::u8path("C:\\Games\\Burnout 3 RTX");
+        a.folder = b3io::u8path("C:\\Games\\B3 RTX");
 #else
-        if (const char* h = SDL_GetUserFolder(SDL_FOLDER_HOME)) a.folder = b3io::u8path(h) / "Games" / "burnout3-rtx";
+        if (const char* h = SDL_GetUserFolder(SDL_FOLDER_HOME)) a.folder = b3io::u8path(h) / "Games" / "b3rtx";
 #endif
     }
 }
@@ -198,7 +198,7 @@ void page(App& a) {
     const bool work = busy(a);
     dr::rect({0, 0, W, H}, dr::rgba(kBack));
     dr::gradient({0, 0, W, 118}, dr::rgba(0x3A1D0C), dr::rgba(0x1A1C22), dr::rgba(kBack), dr::rgba(kBack));
-    put(a, "Burnout 3 RTX", M, 28, 38, kInk, true);
+    put(a, "B3 RTX", M, 28, 38, kInk, true);
     put(a, "Burnout 3: Takedown, path traced. You need your own copy of the game.", M, 80, 16, kDim);
 
     card(130, 104);
@@ -289,13 +289,13 @@ int picture(App& a, const std::string& out, const std::string& state) {
     load_pictures(a);
     fit(a);
     a.disc = "/games/Burnout 3 - Takedown (USA).iso";
-    a.folder = "/games/burnout3-rtx";
+    a.folder = "/games/b3rtx";
     a.system_error.clear();
     if (state == "start") a.disc.clear();
     if (state == "busy" || state == "error") {
         a.job = std::make_unique<Progress>();
         a.job->done = .37; a.job->doing = "Downloading the remade textures (6 of 13)"; a.job->speed = 23.4e6; a.job->left = 9100000000ull;
-        if (state == "error") { a.job->over = true; a.job->error = "Not enough free space in /games/burnout3-rtx: 34.8 GB are needed, 12.1 GB are free."; }
+        if (state == "error") { a.job->over = true; a.job->error = "Not enough free space in /games/b3rtx: 34.8 GB are needed, 12.1 GB are free."; }
     }
     a.ready = state == "ready";
     page(a);
@@ -324,7 +324,7 @@ int main(int argc, char** argv) {
         else if (s == "--state") state = next();
         else if (s == "--clicks") clicks = next();
         else if (s == "--shot") shot = next();
-        else { std::fprintf(stderr, "burnout3-rtx: unknown option %s\n", s.c_str()); return 2; }
+        else { std::fprintf(stderr, "b3rtx: unknown option %s\n", s.c_str()); return 2; }
     }
     if (no_window) {
         j.list = a.list;
@@ -343,12 +343,12 @@ int main(int argc, char** argv) {
     }
     if (!pic.empty()) return picture(a, pic, state);
     SDL_SetMainReady();
-    SDL_SetAppMetadata("Burnout 3 RTX", nullptr, "burnout3-rtx");
-    if (!SDL_Init(SDL_INIT_VIDEO)) { SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Burnout 3 RTX", SDL_GetError(), nullptr); return 1; }
+    SDL_SetAppMetadata("B3 RTX", nullptr, "b3rtx");
+    if (!SDL_Init(SDL_INIT_VIDEO)) { SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "B3 RTX", SDL_GetError(), nullptr); return 1; }
     const float ds = std::max(1.f, SDL_GetDisplayContentScale(SDL_GetPrimaryDisplay()));
-    a.win = SDL_CreateWindow("Burnout 3 RTX", int(W * ds), int(H * ds), SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
+    a.win = SDL_CreateWindow("B3 RTX", int(W * ds), int(H * ds), SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
     a.ren = a.win ? SDL_CreateRenderer(a.win, nullptr) : nullptr;
-    if (!a.ren) { SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Burnout 3 RTX", SDL_GetError(), nullptr); return 1; }
+    if (!a.ren) { SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "B3 RTX", SDL_GetError(), nullptr); return 1; }
     SDL_SetWindowMinimumSize(a.win, 640, 467);
     SDL_SetRenderVSync(a.ren, 1);
     load_text(a);
@@ -382,7 +382,7 @@ int main(int argc, char** argv) {
             if (!f.empty()) {   // a folder that holds other things gets one of its own inside
                 fs::path p = b3io::u8path(f);
                 std::error_code ec;
-                if (!installed(p) && !fs::exists(p / "burnout3-rtx.txt", ec) && !fs::exists(p / "download", ec) && !fs::is_empty(p, ec)) p /= "Burnout 3 RTX";
+                if (!installed(p) && !fs::exists(p / "burnout3-rtx.txt", ec) && !fs::exists(p / "download", ec) && !fs::is_empty(p, ec)) p /= "B3 RTX";
                 set_folder(a, p);
                 save(a);
             }

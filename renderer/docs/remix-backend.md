@@ -221,7 +221,7 @@ disc image, never shipped. On Linux the game runs through umu-launcher (Proton),
 
 - `tools/setup_build.sh OUT [linux|windows]` builds it; `tools/setup_build_linux.sh OUT` builds the Linux file for distribution in an
   Ubuntu 22.04 container. Neither `gen/` nor `src/libs/` is compiled in; the script stops if that ever changes.
-- Without a window: `burnout3-rtx --install --disc F --folder D [--list files.txt] [--no-rooms] [--no-cars]`.
+- Without a window: `b3rtx --install --disc F --folder D [--list files.txt] [--no-rooms] [--no-cars]`.
 - `--clicks "x,y .." --shot out.bmp` clicks the real window at places of the page and draws it into a file.
 - `tools/setup_pictures.py cars|rooms ORIGINAL NEW` cuts the pictures beside the two options.
 - `--picture out.bmp --state start|busy|ready|error` draws the page into a file.

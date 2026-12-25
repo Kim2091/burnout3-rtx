@@ -51,7 +51,7 @@ std::string windows_command_line(const std::vector<std::string>& argv) {   // as
 namespace b3setup {
 namespace {
 
-constexpr const char* kAgent = "burnout3-rtx";
+constexpr const char* kAgent = "b3rtx";
 constexpr const char* kState = "burnout3-rtx.txt";
 struct Closer { void operator()(std::FILE* f) const { if (f) std::fclose(f); } };
 using Handle = std::unique_ptr<std::FILE, Closer>;
