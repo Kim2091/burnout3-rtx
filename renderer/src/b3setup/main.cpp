@@ -36,11 +36,9 @@
 #endif
 EMBED(b3setup_font_regular, "src/b3setup/font/Kanit-Regular.ttf")
 EMBED(b3setup_font_bold, "src/b3setup/font/Kanit-Bold.ttf")
-// before and after beside the two options (tools/setup_pictures.py)
+// before and after beside the option for the cars (tools/setup_pictures.py)
 EMBED(b3setup_cars_original, "src/b3setup/pictures/cars-original.png")
 EMBED(b3setup_cars_new, "src/b3setup/pictures/cars-new.png")
-EMBED(b3setup_rooms_original, "src/b3setup/pictures/rooms-original.png")
-EMBED(b3setup_rooms_new, "src/b3setup/pictures/rooms-new.png")
 
 namespace {
 namespace fs = std::filesystem;
@@ -54,7 +52,7 @@ struct App {
     SDL_Window* win = nullptr;
     SDL_Renderer* ren = nullptr;
     std::unique_ptr<b3launcher::Text> text;
-    SDL_Texture* pics[4] = {};                    // cars original, cars new, rooms original, rooms new
+    SDL_Texture* pics[2] = {};                    // cars original, cars new
     float scale = 1;
     std::string list = B3SETUP_LIST;
     fs::path disc, folder;
@@ -160,9 +158,8 @@ void tick(App& a, float x, float y, std::string_view s, std::string_view more, b
     put(a, more, x + 34, y + 21, 14, kDim);
 }
 void load_pictures(App& a) {
-    const std::pair<const unsigned char*, const unsigned char*> l[] = {{b3setup_cars_original, b3setup_cars_original_end}, {b3setup_cars_new, b3setup_cars_new_end},
-                                                                       {b3setup_rooms_original, b3setup_rooms_original_end}, {b3setup_rooms_new, b3setup_rooms_new_end}};
-    for (int i = 0; i < 4; ++i)
+    const std::pair<const unsigned char*, const unsigned char*> l[] = {{b3setup_cars_original, b3setup_cars_original_end}, {b3setup_cars_new, b3setup_cars_new_end}};
+    for (int i = 0; i < 2; ++i)
         if (SDL_Surface* s = SDL_LoadPNG_IO(SDL_IOFromConstMem(l[i].first, std::size_t(l[i].second - l[i].first)), true)) { a.pics[i] = SDL_CreateTextureFromSurface(a.ren, s); SDL_DestroySurface(s); }
 }
 // the two pictures of an option side by side, dimmed when it is off
@@ -231,7 +228,6 @@ void page(App& a) {
         tick(a, M + 22, 382, "Remodelled vehicles", "All 107 cars, trucks and buses", a.cars, !work);
         tick(a, M + 440, 382, "Shop rooms", "Real rooms behind the shop windows", a.rooms, !work);
         pair(a, M + 22, 435, 0, a.cars);
-        pair(a, M + 440, 435, 2, a.rooms);
     }
 
     // the state in one sentence, the bar, the button

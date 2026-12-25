@@ -8,6 +8,13 @@ Path traced look for the native PC port of Burnout 3: Takedown ([burnout3-native
 
 > **Unofficial fan project, free of charge.** Not made, approved, sponsored or supported by Electronic Arts, Criterion Games, Sony or NVIDIA, and not connected with any of them. Please read the [legal notice](#legal-notice) before you use it.
 
+| | |
+|---|---|
+| ![A coast road at low sun](pictures/coast.jpg) | ![The golden temple in Asia](pictures/temple.jpg) |
+| ![A crash on the Riviera](pictures/riviera.jpg) | ![A car in the air](pictures/crash.jpg) |
+
+Pictures from the running game.
+
 ## What is in it
 | Files | Content |
 |---|---|
