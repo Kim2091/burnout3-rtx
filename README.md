@@ -50,7 +50,7 @@ Every package below is downloaded automatically by the installer:
 
 ### Requirements
 - **OS:** Windows 10 or 11, or Linux
-- **GPU:** Ray-tracing-capable graphics card (more than 8 GB VRAM recommended; see [Performance](#performance))
+- **GPU:** Ray-tracing-capable graphics card: **NVIDIA RTX 2000 series or newer**, **AMD Radeon RX 6000 series or newer**, or **any Intel Arc card** (more than 8 GB VRAM recommended; see [Performance](#performance))
 - **Storage:** About 35 GB of free disk space
 - **Game copy:** A disc image (`.iso`, `.bin`, or `.chd`) made from your own PS2 NTSC-U (`SLUS-21050`) disc
 
@@ -76,37 +76,53 @@ Every package below is downloaded automatically by the installer:
 
 ## Performance
 
-**Reference test system:** RTX 5080 (16 GB) + Ryzen 9 9950X3D on Linux (Proton), measured on 25 December 2026.  
-**Settings:** 2560x1440, DLSS Performance (1280x720 internal), Ray Reconstruction on, Medium preset, V-Sync off, no Frame Generation.
+### At a Glance
 
-- **Frame rate:** **130 to 153 fps** average across all 18 tracks (measured with a stationary camera across 20 spots per track for a few seconds each; active races with traffic and crashes can run slower). Other graphics cards have not been benchmarked yet.
-- **Cost of remade assets:** About **9%**. Across 12 tested tracks, the average was **141 fps** with remade assets vs. **155 fps** with the original models and textures (both path traced).
-- **VRAM usage:** The heaviest track (`US P2`) needs about **6.3 GB** for the game alone. If other running apps leave less free VRAM than that, frame rates collapse. On 8 GB cards, close browsers and other games first, and turn down DLSS or resolution.
-- **First-load streaming:** The first time a track loads, its remade look can take **5 to 20 seconds** to appear after the race starts.
+| Metric | Result | Details |
+|---|---|---|
+| **Supported GPUs** | NVIDIA RTX 2000+, AMD RX 6000+, or any Intel Arc | More than 8 GB VRAM recommended |
+| **Test system** | RTX 5080 (16 GB) + Ryzen 9 9950X3D | Linux (Proton), measured 25 December 2026 |
+| **Settings** | 2560x1440, DLSS Performance (1280x720 internal) | Ray Reconstruction on, Medium preset, V-Sync off, no Frame Gen |
+| **Average frame rate** | **130 to 153 fps** (143 fps mean) | Across all 18 tracks |
+| **Remade asset cost** | **~9%** | 141 fps remade vs. 155 fps original models/textures (12 tracks, both path traced) |
+| **Peak VRAM** | **~6.3 GB** (game alone on `US P2`) | On 8 GB cards, close browsers/other apps and lower resolution or DLSS |
+| **First-load streaming** | **5 to 20 seconds** | Remade look can take a few seconds to appear the first time a track loads |
+
+### By Region
+
+| Region | Tracks | Mean Avg FPS | Avg FPS Range | Slowest Spot | Worst p95 Frame Time |
+|---|---:|---:|---:|---:|---:|
+| **USA** | 6 | 138 fps | 130 to 146 fps | 117 fps (`US P1`) | 13.9 ms (`US M1`) |
+| **Europe** | 8 | 146 fps | 142 to 150 fps | 121 fps (`EU M1`) | 11.2 ms (`EU P2`) |
+| **Asia** | 4 | 143 fps | 130 to 153 fps | 107 fps (`Asia M1`) | 11.2 ms (`Asia M1`) |
+| **All 18 tracks** | **18** | **143 fps** | **130 to 153 fps** | **107 fps** (`Asia M1`) | **13.9 ms** (`US M1`) |
+
+*Measured with a stationary camera across 20 spots per track for a few seconds each. Active races with traffic and crashes can run slower; other graphics cards have not been benchmarked yet. Frame rate collapses if other running apps leave less than ~6.3 GB of free VRAM.*
 
 <details>
 <summary>Full 18-track benchmark table (RTX 5080, 1440p DLSS Performance)</summary>
 
-| Track (game folder) | Average fps | Slowest spot (fps) | Worst p95 frame time (ms) |
-|---|---:|---:|---:|
-| US C1 | 146 | 136 | 8.2 |
-| US C2 | 140 | 130 | 8.5 |
-| US C3 | 130 | 118 | 9.6 |
-| US M1 | 134 | 119 | 13.9 |
-| US P1 | 138 | 117 | 9.8 |
-| US P2 | 142 | 123 | 9.2 |
-| EU C1 | 146 | 128 | 9.3 |
-| EU C2 | 149 | 130 | 9.2 |
-| EU C3 | 148 | 130 | 8.7 |
-| EU C4 | 150 | 136 | 8.2 |
-| EU M1 | 143 | 121 | 10.4 |
-| EU M2 | 148 | 137 | 8.1 |
-| EU P1 | 142 | 131 | 9.8 |
-| EU P2 | 144 | 126 | 11.2 |
-| Asia C1 | 153 | 126 | 9.2 |
-| Asia C2 | 151 | 134 | 8.6 |
-| Asia C3 | 138 | 128 | 8.8 |
-| Asia M1 | 130 | 107 | 11.2 |
+| Region | Track (folder) | Avg FPS | Slowest Spot | Worst p95 Frame Time |
+|---|---|---:|---:|---:|
+| **USA** | `US C1` | 146 fps | 136 fps | 8.2 ms |
+| | `US C2` | 140 fps | 130 fps | 8.5 ms |
+| | `US C3` | 130 fps | 118 fps | 9.6 ms |
+| | `US M1` | 134 fps | 119 fps | 13.9 ms |
+| | `US P1` | 138 fps | 117 fps | 9.8 ms |
+| | `US P2` | 142 fps | 123 fps | 9.2 ms |
+| **Europe** | `EU C1` | 146 fps | 128 fps | 9.3 ms |
+| | `EU C2` | 149 fps | 130 fps | 9.2 ms |
+| | `EU C3` | 148 fps | 130 fps | 8.7 ms |
+| | `EU C4` | 150 fps | 136 fps | 8.2 ms |
+| | `EU M1` | 143 fps | 121 fps | 10.4 ms |
+| | `EU M2` | 148 fps | 137 fps | 8.1 ms |
+| | `EU P1` | 142 fps | 131 fps | 9.8 ms |
+| | `EU P2` | 144 fps | 126 fps | 11.2 ms |
+| **Asia** | `Asia C1` | 153 fps | 126 fps | 9.2 ms |
+| | `Asia C2` | 151 fps | 134 fps | 8.6 ms |
+| | `Asia C3` | 138 fps | 128 fps | 8.8 ms |
+| | `Asia M1` | 130 fps | 107 fps | 11.2 ms |
+| **All 18 tracks** | **Summary** | **143 fps** *(mean)* | **107 fps** *(min)* | **13.9 ms** *(max)* |
 
 </details>
 
