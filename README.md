@@ -86,7 +86,7 @@ Every package below is downloaded automatically by the installer:
 | **Average frame rate** | **130 to 153 fps** (143 fps mean) | Across all 18 tracks |
 | **Remade asset cost** | **~9%** | 141 fps remade vs. 155 fps original models/textures (12 tracks, both path traced) |
 | **Peak VRAM** | **~6.3 GB** (game alone on `US P2`) | On 8 GB cards, close browsers/other apps and lower resolution or DLSS |
-| **First-load streaming** | **5 to 20 seconds** | Remade look can take a few seconds to appear the first time a track loads |
+| **First load of a track** | **Loading screen waits** | It stays up until the remade look is ready; some textures can still sharpen in the first seconds |
 
 ### By Region
 
